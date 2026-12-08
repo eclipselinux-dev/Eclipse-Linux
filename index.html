@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<link rel="icon" type="image/png" href="/favicon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07110d">
+<meta name="description" content="Eclipse Linux — независимый Linux-дистрибутив. Beyond the familiar.">
+<title>Eclipse Linux — Beyond the familiar</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--bg:#060b09;--panel:#0c1511;--panel2:#101d17;--text:#f1f7f3;--muted:#9aaba1;--green:#42f0a0;--green2:#17b978;--line:rgba(193,255,220,.12);--max:1160px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;line-height:1.55;overflow-x:hidden}
+a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
+header{height:78px;display:flex;align-items:center;border-bottom:1px solid var(--line);position:relative;z-index:5;background:rgba(6,11,9,.78);backdrop-filter:blur(16px)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;font-family:"Space Grotesk";font-weight:700;font-size:19px;letter-spacing:-.5px}
+.mark{width:29px;height:29px;border:2px solid var(--green);border-radius:50%;position:relative;box-shadow:0 0 20px #2ce99b55}.mark:after{content:"";position:absolute;width:25px;height:25px;border-radius:50%;background:var(--bg);left:8px;top:-5px}
+.links{display:flex;align-items:center;gap:30px;color:#b5c3ba;font-size:14px}.links a:hover{color:var(--green)}.links.show{display:flex;position:absolute;top:68px;left:15px;right:15px;padding:18px;background:#0b1510;border:1px solid var(--line);border-radius:16px;flex-direction:column;align-items:flex-start;gap:18px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border-radius:999px;background:var(--green);color:#042013;font-weight:800;font-size:14px;box-shadow:0 0 30px #42f0a022;transition:.2s}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 35px #42f0a044}.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);box-shadow:none}.menu{display:none;background:none;border:0;color:white;font-size:25px}
+.hero{min-height:690px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:50px;padding:92px 0 100px;position:relative}
+.hero:before{content:"";position:absolute;width:700px;height:500px;right:-180px;top:50px;background:radial-gradient(ellipse,#0c6a4438,transparent 65%);pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--green);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.06;letter-spacing:-1.8px;margin:0}h1{font-size:clamp(54px,7vw,88px);max-width:680px;margin:24px 0}.gradient{background:linear-gradient(100deg,#fff 15%,#9df7c7 70%,#3be99a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:#aabbb0;max-width:540px;line-height:1.7}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}.note{font-size:12px;color:#718278;margin-top:22px}
+.visual{height:440px;display:grid;place-items:center;position:relative}.halo{width:min(390px,78vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 50%,#102b1e 0 35%,#0b1711 57%,transparent 68%);position:relative;filter:drop-shadow(0 0 60px #24d88822)}
+.eclipse{position:absolute;width:260px;height:260px;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 38% 35%,#18231c,#020504 67%);box-shadow:0 0 0 2px #b4ffd333,0 0 55px #23e68a22}
+.eclipse:before{content:"";position:absolute;inset:-17px;border-radius:50%;border:2px solid transparent;border-left-color:#42f0a0;border-bottom-color:#42f0a0;transform:rotate(-25deg);filter:drop-shadow(0 0 12px #42f0a0)}
+.eclipse:after{content:"";position:absolute;width:85px;height:85px;right:-15px;top:20px;border-radius:50%;background:var(--bg);filter:blur(2px)}
+.orbit{position:absolute;inset:30px;border:1px solid #6affb42b;border-radius:50%;transform:rotate(-25deg) scaleY(.42)}.orbit.two{inset:2px;transform:rotate(38deg) scaleY(.55);border-color:#6affb41a}
+.float{position:absolute;border:1px solid var(--line);background:#0b1712dd;backdrop-filter:blur(12px);padding:12px 15px;border-radius:13px;font-size:12px;color:#b8c8be}.float b{display:block;color:var(--green);font-size:14px;margin-bottom:2px}.f1{left:0;top:65px}.f2{right:0;bottom:70px}
+.section{padding:105px 0;border-top:1px solid var(--line)}.section-head{max-width:660px;margin-bottom:42px}.kicker{color:var(--green);font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:800;margin-bottom:16px}h2{font-size:clamp(36px,5vw,56px);margin-bottom:18px}.section-head p{color:var(--muted);font-size:16px;max-width:590px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:linear-gradient(145deg,#101d17,#0a120e);border:1px solid var(--line);border-radius:20px;padding:27px;min-height:220px;transition:.25s}.card:hover{transform:translateY(-4px);border-color:#42f0a055}.ico{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#163a29;color:var(--green);font-size:20px;margin-bottom:25px}.card h3{font-size:21px;letter-spacing:-.5px;margin-bottom:10px}.card p{margin:0;color:var(--muted);font-size:14px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}.terminal{border:1px solid #1c3c2b;background:#050a07;border-radius:18px;overflow:hidden;box-shadow:0 25px 80px #0008}.termbar{padding:13px 17px;border-bottom:1px solid var(--line);display:flex;gap:7px}.termbar i{width:9px;height:9px;border-radius:50%;background:#345343}.term{padding:23px;font:13px/2.1 ui-monospace,monospace;color:#9eb4a5}.term .green{color:var(--green)}.term .dim{color:#61776a}
+.status{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #42f0a044;border-radius:999px;color:#8ef4bd;font-size:12px;font-weight:700;margin-bottom:22px}.status i{width:7px;height:7px;background:var(--green);border-radius:50%}
+.roadmap{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.phase{padding:25px;border-radius:18px;border:1px solid var(--line);background:#0b1410}.phase .num{font:700 12px "Space Grotesk";color:var(--green);letter-spacing:1px}.phase h3{margin:17px 0 10px;font-size:22px}.phase p{color:var(--muted);font-size:14px;margin:0}
+.download{padding:62px;border-radius:28px;background:radial-gradient(ellipse at 85% 20%,#176a443d,transparent 45%),linear-gradient(130deg,#10251a,#0a120e);border:1px solid #3ce99b30;display:flex;align-items:center;justify-content:space-between;gap:30px}.download h2{font-size:clamp(32px,4vw,48px);margin:0 0 12px}.download p{color:var(--muted);margin:0;max-width:560px}
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}.faq-list details{border-bottom:1px solid var(--line);padding:20px 0}.faq-list summary{cursor:pointer;list-style:none;font-weight:700}.faq-list summary:after{content:"+";float:right;color:var(--green);font-size:20px}.faq-list details[open] summary:after{content:"−"}.faq-list p{color:var(--muted);font-size:14px;max-width:650px}
+footer{padding:38px 0;border-top:1px solid var(--line);color:#829389;font-size:13px}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center}.footlinks{display:flex;gap:22px}.footlinks a:hover{color:var(--green)}
+@media(max-width:800px){.links{display:none}.menu{display:block}.hero{grid-template-columns:1fr;padding:75px 0 60px;gap:10px}.visual{height:340px;grid-row:1}.hero-copy{grid-row:2}.grid,.roadmap{grid-template-columns:1fr}.split,.faq{grid-template-columns:1fr;gap:35px}.download{padding:35px;display:block}.download .btn{margin-top:24px}.section{padding:75px 0}.f1{left:3%}.f2{right:3%}}
+@media(max-width:460px){.wrap{width:calc(100% - 30px)}header{height:68px}.brand{font-size:17px}.hero{padding-top:45px}h1{font-size:52px}.lead{font-size:16px}.visual{height:290px}.eclipse{width:205px;height:205px}.float{font-size:10px;padding:9px}.f1{top:32px}.f2{bottom:35px}.foot{align-items:flex-start;flex-direction:column}.footlinks{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#"><span class="mark"></span>Eclipse Linux</a>
+<nav class="links"><a href="#about">О системе</a><a href="#features">Возможности</a><a href="#roadmap">Разработка</a><a href="#faq">FAQ</a></nav>
+<a class="btn" href="#status">Следить за 0.1</a><button class="menu" aria-label="Меню" onclick="document.querySelector('.links').classList.toggle('show')">☰</button>
+</div></header>
+<main>
+<section class="wrap hero">
+<div class="hero-copy">
+<div class="eyebrow"><span class="dot"></span> Независимый Linux-дистрибутив</div>
+<h1>Beyond<br><span class="gradient">the familiar.</span></h1>
+<p class="lead">Новая система начинается не с привычек. Eclipse Linux — независимый проект, который строится вокруг собственного видения рабочего стола и простоты использования.</p>
+<div class="actions"><a class="btn" href="#about">Исследовать проект&nbsp; ↗</a><a class="btn ghost" href="#roadmap">План разработки</a></div>
+<div class="note">Версия 0.1 находится в разработке · x86_64</div>
+</div>
+<div class="visual" aria-label="Абстрактная иллюстрация затмения">
+<div class="halo"><div class="orbit"></div><div class="orbit two"></div><div class="eclipse"></div></div>
+<div class="float f1"><b>01 / CORE</b>Собственная базовая система</div>
+<div class="float f2"><b>DESKTOP</b>EclipseDE в разработке</div>
+</div>
+</section>
+<section class="section" id="about"><div class="wrap split">
+<div><div class="kicker">01 — Философия</div><h2>Не очередная оболочка поверх чужого имени.</h2><p class="lead">Eclipse Linux развивается как самостоятельный проект: собственная база, собственные решения и отдельная визуальная идентичность. Мы не стремимся повторить чей-то рабочий стол — мы создаём свой.</p></div>
+<div class="terminal"><div class="termbar"><i></i><i></i><i></i></div><div class="term"><span class="green">eclipse@dev</span> <span class="dim">~</span><br>$ cat /etc/eclipse-release<br><span class="green">Eclipse Linux 0.1 — development</span><br>$ uname -s<br>Linux<br>$ echo "Beyond the familiar"<br><span class="green">Beyond the familiar</span><br><span class="dim">█</span></div></div>
+</div></section>
+<section class="section" id="features"><div class="wrap">
+<div class="section-head"><div class="kicker">02 — Основы проекта</div><h2>Своя система.<br>Свой характер.</h2><p>Ключевые направления, вокруг которых строится первая версия Eclipse Linux.</p></div>
+<div class="grid">
+<article class="card"><div class="ico">◉</div><h3>Eclipse Core</h3><p>Собственная базовая система и тщательно подобранные компоненты Linux.</p></article>
+<article class="card"><div class="ico">▦</div><h3>EclipseDE</h3><p>Рабочее окружение с отдельным визуальным языком и вниманием к деталям.</p></article>
+<article class="card"><div class="ico">⌘</div><h3>Открытая основа</h3><p>Понятная структура проекта, документация и возможность изучать устройство системы.</p></article>
+</div>
+</div></section>
+<section class="section" id="roadmap"><div class="wrap">
+<div class="section-head"><div class="kicker">03 — Дорожная карта</div><h2>Создаём основу<br>шаг за шагом.</h2><p>Первая версия — начало проекта, а не обещание функций, которые ещё не готовы.</p></div>
+<div class="roadmap">
+<div class="phase"><div class="num">PHASE 01 · NOW</div><h3>Eclipse 0.1</h3><p>Базовая система, стандартное ядро Linux, EclipseDE, временная поддержка APT и загрузочный образ для тестирования.</p></div>
+<div class="phase"><div class="num">PHASE 02 · LATER</div><h3>Инструменты</h3><p>Развитие собственной инфраструктуры, документации и удобных инструментов управления системой.</p></div>
+<div class="phase"><div class="num">PHASE 03 · FUTURE</div><h3>Экосистема</h3><p>Постепенное развитие фирменных компонентов и независимой экосистемы проекта.</p></div>
+</div>
+</div></section>
+<section class="section" id="status"><div class="wrap"><div class="download">
+<div><div class="status"><i></i> В разработке</div><h2>Это только начало.</h2><p>Eclipse Linux 0.1 ещё готовится. Следите за развитием проекта — информация о тестовых сборках появится здесь, когда они будут готовы.</p></div>
+<a class="btn" href="https://t.me/vexora_news" target="_blank" rel="noopener">Новости проекта&nbsp; ↗</a>
+</div></div></section>
+<section class="section" id="faq"><div class="wrap faq">
+<div><div class="kicker">04 — Вопросы</div><h2>Коротко<br>о главном.</h2><p style="color:var(--muted)">Информация будет обновляться по мере разработки.</p></div>
+<div class="faq-list">
+<details><summary>Можно ли уже скачать Eclipse Linux?</summary><p>Пока нет. Версия 0.1 находится в разработке. Ссылка на загрузку появится после подготовки и проверки ISO.</p></details>
+<details><summary>На чём основан Eclipse Linux?</summary><p>Проект разрабатывается как самостоятельная Linux-система, а не как простая смена оформления существующего дистрибутива.</p></details>
+<details><summary>Какое ядро будет использоваться?</summary><p>В первой версии планируется стандартное ядро Linux с конфигурацией проекта.</p></details>
+<details><summary>Где следить за новостями?</summary><p>В Telegram проекта: <a href="https://t.me/vexora_news" style="color:var(--green)">Цей канал</a>.</p></details>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap foot"><a class="brand" href="#"><span class="mark"></span>Eclipse Linux</a><span>© 2026 Eclipse Linux · Независимый проект</span><div class="footlinks"><a href="#about">О проекте</a><a href="#roadmap">Разработка</a><a href="https://t.me/ecsupp" target="_blank" rel="noopener">Поддержка</a></div></div></footer>
+</body></html>
