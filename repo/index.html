@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f1e8">
+<meta name="description" content="Репозиторий Eclipse Linux — индекс пакетов для архитектуры x86_64.">
+<title>Репозиторий — Eclipse Linux</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--paper:#f3f1e8;--ink:#17251e;--green:#285b43;--lime:#c8e36a;--muted:#69756d;--line:rgba(23,37,30,.15);--white:#fffef9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(243,241,232,.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{font-family:Manrope,sans-serif;font-weight:800;letter-spacing:-.8px;font-size:20px;color:var(--green)}.brand span{color:var(--ink)}.navlinks{display:flex;gap:30px;align-items:center;font-size:14px;color:#46534a}.navlinks a:hover{color:var(--green)}.navbtn{background:var(--green);color:white;padding:12px 18px;border-radius:999px;font-weight:700}
+.hero{padding:94px 0 76px}.eyebrow,.mono,.kicker{font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:1.6px;font-size:11px;color:var(--green)}.eyebrow{display:flex;align-items:center;gap:10px}.eyebrow:before{content:"";width:28px;height:1px;background:var(--green)}h1{font-family:Manrope,sans-serif;font-size:clamp(52px,8vw,92px);line-height:.98;letter-spacing:-5px;margin:24px 0;font-weight:800}.h1-green{color:var(--green)}.intro{font-size:18px;line-height:1.75;color:#58645b;max-width:680px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;gap:12px;padding:16px 23px;border-radius:999px;font-weight:700;font-size:14px;transition:transform .2s,background .2s}.btn:hover{transform:translateY(-2px)}.primary{background:var(--green);color:white}.secondary{border:1px solid var(--line)}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:55px}.meta-card{border-top:1px solid var(--line);padding:17px 0}.meta-card .label{font:10px 'DM Mono',monospace;letter-spacing:1.4px;color:var(--muted);text-transform:uppercase}.meta-card strong{display:block;font:700 17px Manrope;margin-top:8px}
+.ticker{background:var(--green);color:#f5f4e9;padding:16px 0;overflow:hidden}.ticker-inner{display:flex;justify-content:space-around;gap:35px;white-space:nowrap;font:12px 'DM Mono',monospace;letter-spacing:1.5px}.ticker span{color:var(--lime)}
+section.content{padding:82px 0}.section-top{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:34px}.section-top h2{font:800 clamp(34px,5vw,56px)/1.05 Manrope,sans-serif;letter-spacing:-2.5px;margin:12px 0 0}.section-top p{color:var(--muted);max-width:360px;line-height:1.65;margin:0}
+.info-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:15px}.info-card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:28px}.info-card h3{font:700 21px Manrope;margin:0 0 12px}.info-card p{color:var(--muted);font-size:14px;line-height:1.7;margin:0}.path{margin-top:22px;background:#e8ebdf;border-radius:12px;padding:15px 17px;font:13px 'DM Mono',monospace;color:var(--green);overflow-wrap:anywhere}.side-note{background:#e7e9dd;border-radius:20px;padding:28px;display:flex;flex-direction:column;justify-content:space-between}.side-note .big{font:800 38px/1 Manrope;letter-spacing:-2px;color:var(--green)}.side-note p{color:#58645b;line-height:1.65;font-size:14px}
+.download{padding:0 0 90px}.download-box{background:var(--green);color:#f5f3e8;border-radius:26px;padding:45px;display:flex;justify-content:space-between;align-items:center;gap:28px;position:relative;overflow:hidden}.download-box:after{content:"";position:absolute;width:270px;height:270px;border:1px solid rgba(255,255,255,.17);border-radius:50%;right:20%;top:-150px;box-shadow:0 0 0 25px rgba(255,255,255,.035),0 0 0 55px rgba(255,255,255,.025)}.download-box h2{font:800 clamp(32px,4vw,48px)/1.05 Manrope;letter-spacing:-2px;margin:12px 0}.download-box p{color:#d1ddcf;max-width:520px;line-height:1.65;margin:0}.download-box .btn{background:var(--lime);color:#1b3325;position:relative;z-index:1;white-space:nowrap}
+footer{padding:27px 0 36px;border-top:1px solid var(--line)}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center;color:var(--muted);font-size:12px}.foot strong{color:var(--green)}
+@media(max-width:760px){.hero{padding:65px 0 55px}.section-top{display:block}.section-top p{margin-top:15px}.info-grid{grid-template-columns:1fr}.download-box{display:block;padding:34px}.download-box .btn{margin-top:22px}.navlinks{gap:14px}.navlinks a:not(.navbtn){display:none}}
+@media(max-width:520px){.wrap{width:min(100% - 30px,1160px)}h1{letter-spacing:-3px}.intro{font-size:16px}.meta{grid-template-columns:1fr;gap:0;margin-top:38px}.meta-card{padding:13px 0}.foot{display:block}.foot span{display:block;margin-top:10px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="/">Eclipse <span>Linux</span></a>
+<nav class="navlinks"><a href="/">Главная</a><a href="#repository">Репозиторий</a><a class="navbtn" href="https://t.me/vexora_news">Новости ↗</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+<div class="eyebrow">ECLIPSE LINUX / PACKAGE REPOSITORY</div>
+<h1>Всё необходимое.<br><span class="h1-green">В одном месте.</span></h1>
+<p class="intro">Репозиторий Eclipse Linux — место, где собрана информация о программных пакетах проекта. Здесь находится индекс пакетов для архитектуры x86_64: файл с описаниями, который помогает изучать содержимое репозитория.</p>
+<div class="hero-actions"><a class="btn primary" href="/repo/x86_64/repository.txt" download>Скачать индекс пакетов <span>↓</span></a><a class="btn secondary" href="#repository">О репозитории</a></div>
+<div class="meta">
+<div class="meta-card"><div class="label">Архитектура</div><strong>x86_64</strong></div>
+<div class="meta-card"><div class="label">Файл индекса</div><strong>repository.txt</strong></div>
+<div class="meta-card"><div class="label">Назначение</div><strong>Описания пакетов</strong></div>
+</div>
+</div></section>
+<div class="ticker"><div class="wrap ticker-inner"><div><span>✳</span> ECLIPSE LINUX</div><div><span>✳</span> PACKAGE INDEX</div><div><span>✳</span> X86_64 REPOSITORY</div><div><span>✳</span> BEYOND THE FAMILIAR</div></div></div>
+<section class="content" id="repository"><div class="wrap">
+<div class="section-top"><div><div class="kicker">01 / Как это устроено</div><h2>Индекс программных пакетов.</h2></div><p>Один текстовый файл содержит описания пакетов, опубликованных в репозитории Eclipse Linux.</p></div>
+<div class="info-grid">
+<div class="info-card"><h3>Файл repository.txt</h3><p>В индексе будут собраны сведения о пакетах Eclipse Linux. Он предназначен для просмотра и получения информации о доступном программном обеспечении. Актуальное содержимое зависит от состояния репозитория.</p><div class="path">/repo/x86_64/repository.txt</div></div>
+<div class="side-note"><div><div class="kicker">REPOSITORY INDEX</div><div class="big">Clear.<br>Simple.<br>Accessible.</div></div><p>Страница репозитория сделана так, чтобы нужный индекс можно было быстро найти и скачать.</p></div>
+</div>
+</div></section>
+<section class="download"><div class="wrap"><div class="download-box">
+<div><div class="kicker" style="color:#c8e36a">02 / Скачать</div><h2>Изучить список пакетов.</h2><p>Скачай текстовый индекс repository.txt. Он содержит описания пакетов для репозитория Eclipse Linux x86_64.</p></div>
+<a class="btn" href="/repo/x86_64/repository.txt" download>Скачать repository.txt <span>↓</span></a>
+</div></div></section>
+</main>
+<footer><div class="wrap foot"><a class="brand" href="/">Eclipse <span>Linux</span></a><span>Beyond the familiar. <strong>© Eclipse Linux</strong></span></div></footer>
+</body></html>
