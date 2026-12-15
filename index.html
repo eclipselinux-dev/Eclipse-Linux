@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f2e9">
+<meta name="description" content="Eclipse Linux — независимый Linux-дистрибутив. Основная редакция создаётся с нуля, Eclipse Linux Mini предназначена для слабых компьютеров.">
+<title>Eclipse Linux — Beyond the familiar</title>
+<style>
+:root{
+  --paper:#f3f2e9; --ink:#20221f; --muted:#686d65; --green:#315d43;
+  --line:rgba(38,57,43,.22); --soft:#e9e9df; --white:#fafaf5;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: "Manrope", "Avenir Next", Avenir, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1240px,calc(100% - 72px));margin-inline:auto}
+.topline{
+  padding:12px 0;
+  color:#e9eee7;
+  background:var(--green);
+  text-transform:uppercase;
+  letter-spacing:.16em;
+  font-size:9px;
+  font-weight:700;
+}
+.topline .wrap{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:24px;
+}
+.topline span{display:inline-flex;align-items:center;gap:10px}
+.topline span:first-child:before{
+  content:"";
+  display:inline-block;
+  width:6px;height:6px;
+  border-radius:50%;
+  background:#d8e5d7;
+}
+.topline span:last-child{color:#d5e0d4}
+@media(max-width:760px){
+  .topline{padding:10px 0;font-size:8px;letter-spacing:.11em}
+  .topline .wrap{gap:10px}
+}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;background:rgba(243,242,233,.94);backdrop-filter:blur(14px)}
+.nav{min-height:104px;display:flex;align-items:center;justify-content:space-between;gap:32px}
+.brand{display:flex;align-items:center;gap:16px;min-width:220px}
+.mark{width:48px;height:48px;position:relative;flex:none;border:2px solid var(--green);border-radius:50%}
+.mark:after{content:"";position:absolute;inset:1px -2px 1px 17px;border-radius:50%;background:var(--green)}
+.brand-name{font-weight:850;font-size:17px;line-height:1.05;letter-spacing:-.045em}
+.brand-tag{margin-top:8px;color:#777b72;font-size:9px;letter-spacing:.24em;font-weight:700}
+nav{display:flex;align-items:center;gap:clamp(20px,4vw,54px);font-size:13px;color:#4f554d}
+nav a{transition:color .2s}nav a:hover{color:var(--green)}
+.nav-cta{border-bottom:1px solid var(--green);padding:9px 0;color:var(--green);font-weight:700}
+.menu{display:none}
+.hero{padding:clamp(100px,13vw,180px) 0 90px}
+.eyebrow{display:flex;align-items:center;gap:13px;color:var(--green);font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:800}
+.eyebrow:before{content:"";width:28px;height:1px;background:var(--green)}
+h1{font-family:var(--serif);font-size:clamp(64px,11vw,142px);line-height:.91;letter-spacing:-.065em;font-weight:400;margin:54px 0 38px;max-width:980px}
+h1 em{color:var(--green);font-weight:400}
+.hero-bottom{display:grid;grid-template-columns:1fr minmax(240px,390px);gap:50px;align-items:end}
+.lead{font-size:clamp(17px,2vw,22px);line-height:1.8;color:#60665e;max-width:730px;margin:0}
+.hero-note{border-left:1px solid var(--line);padding:8px 0 8px 22px;color:#73796f;font-size:12px;line-height:1.8;letter-spacing:.04em}
+.actions{display:flex;gap:30px;align-items:center;margin-top:45px}
+.button{display:inline-flex;align-items:center;justify-content:center;padding:18px 26px;background:var(--green);color:white;font-size:13px;font-weight:700;letter-spacing:.03em;transition:background .2s,transform .2s}
+.button:hover{background:#244a34;transform:translateY(-2px)}
+.text-link{font-size:13px;font-weight:750}
+.text-link span{color:var(--green);margin-left:7px}
+.hero-rule{margin-top:95px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding-top:18px;color:#85897f;font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+.section{padding:110px 0;border-top:1px solid var(--line)}
+.section-head{display:grid;grid-template-columns:1fr 1.15fr;gap:50px;align-items:start;margin-bottom:58px}
+.kicker{color:var(--green);font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(42px,6vw,76px);line-height:.98;letter-spacing:-.055em;margin:20px 0 0}
+.section-intro{font-size:17px;line-height:1.8;color:var(--muted);max-width:570px;margin:28px 0 0}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.principle{padding:30px 28px 34px 0;min-height:190px}
+.principle+.principle{border-left:1px solid var(--line);padding-left:28px}
+.num{font-family:var(--serif);font-size:27px;color:var(--green);font-style:italic}
+.principle h3{font-size:17px;margin:20px 0 10px}
+.principle p{margin:0;color:var(--muted);font-size:14px;line-height:1.75;max-width:330px}
+.editions{background:var(--soft)}
+.edition-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.edition{padding:clamp(28px,4vw,52px);background:var(--paper);border:1px solid var(--line);min-height:440px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.edition.featured{background:var(--green);color:#f5f4ec;border-color:var(--green)}
+.edition-label{font-size:10px;text-transform:uppercase;letter-spacing:.19em;font-weight:800;color:var(--green)}
+.featured .edition-label{color:#d0dfd1}
+.edition h3{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5vw,62px);letter-spacing:-.055em;line-height:1;margin:38px 0 18px}
+.edition p{font-size:15px;line-height:1.8;color:var(--muted);max-width:490px;margin:0}
+.featured p{color:#dce5dc}
+.availability{margin-top:16px!important;padding-left:13px;border-left:2px solid var(--green);font-size:13px!important;line-height:1.65!important;color:#70776d!important}
+.availability strong{color:var(--green);font-weight:800}
+.featured .availability{border-left-color:#d0dfd1;color:#e0e8de!important}
+.featured .availability strong{color:#fff}
+.specs{display:flex;flex-wrap:wrap;gap:9px;margin-top:28px}
+.spec{border:1px solid var(--line);padding:8px 11px;font-size:11px;color:#62695f}
+.featured .spec{border-color:rgba(255,255,255,.35);color:#f0f3eb}
+.edition-foot{margin-top:auto;padding-top:42px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.edition-foot span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#7a8076}
+.featured .edition-foot span{color:#d0dfd1}
+.edition-foot a{font-size:13px;font-weight:750}
+.edition-foot a b{font-size:19px;margin-left:8px;font-weight:400}
+.mini-author{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:11px;color:#73796f}
+.mini-author span{width:100%;font-size:9px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--green)}
+.mini-author a{color:var(--green);font-weight:700}
+.mini-author a:hover{text-decoration:underline}
+.mini-contact{color:var(--green);font-weight:700}
+.featured .mini-contact{color:#f0f3eb}
+.featured .mini-author{border-color:rgba(255,255,255,.25);color:#dce5dc}
+.featured .mini-author span,.featured .mini-author a{color:#f0f3eb}
+
+.mini-mark{position:absolute;right:26px;top:26px;width:62px;height:62px;border:2px solid rgba(49,93,67,.25);border-radius:50%}
+.mini-mark:after{content:"";position:absolute;inset:1px -2px 1px 22px;background:rgba(49,93,67,.25);border-radius:50%}
+.featured .mini-mark{border-color:rgba(255,255,255,.35)}
+.featured .mini-mark:after{background:rgba(255,255,255,.35)}
+.note{margin-top:24px;color:#747a70;font-size:12px;line-height:1.7}
+.news-layout{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.news-big{font-family:var(--serif);font-size:clamp(44px,6vw,76px);line-height:.98;letter-spacing:-.055em;margin:22px 0}
+.news-copy{color:var(--muted);font-size:16px;line-height:1.8;max-width:520px}
+.news-panel{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:28px 0}
+.news-panel .small{font-size:10px;color:var(--green);letter-spacing:.18em;text-transform:uppercase;font-weight:800}
+.news-panel h3{font-family:var(--serif);font-size:30px;font-weight:400;margin:16px 0 10px}
+.news-panel p{font-size:14px;color:var(--muted);line-height:1.7;margin:0 0 24px}
+.news-panel a{font-size:13px;font-weight:750;color:var(--green)}
+.footer{padding:42px 0 30px;border-top:1px solid var(--line)}
+.footer-top{display:flex;justify-content:space-between;gap:30px;align-items:center}
+.footer-note{font-size:12px;color:var(--muted);line-height:1.7;max-width:430px;text-align:right}
+.footer-bottom{border-top:1px solid var(--line);margin-top:38px;padding-top:18px;display:flex;justify-content:space-between;gap:20px;color:#85897f;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:760px){
+ .wrap{width:min(100% - 40px,600px)}
+ .topline{font-size:8px;letter-spacing:.12em}.topline .wrap{gap:12px}
+ .nav{min-height:88px;gap:14px}.brand{min-width:0;gap:11px}.mark{width:40px;height:40px}.brand-name{font-size:14px}.brand-tag{font-size:8px}
+ nav{gap:15px;font-size:11px}nav a:nth-child(2){display:none}.nav-cta{display:none}
+ .hero{padding:105px 0 65px}h1{font-size:clamp(58px,13vw,88px);margin:42px 0 30px}
+ .hero-bottom{grid-template-columns:1fr;gap:22px}.lead{font-size:17px}.hero-note{max-width:420px}
+ .actions{gap:20px;flex-wrap:wrap}.button{padding:16px 18px}
+ .hero-rule{margin-top:65px}
+ .section{padding:76px 0}.section-head{grid-template-columns:1fr;gap:14px;margin-bottom:38px}.section-intro{margin-top:10px}
+ .principles{grid-template-columns:1fr}.principle{min-height:0;padding:24px 0}.principle+.principle{border-left:0;border-top:1px solid var(--line);padding-left:0}
+ .edition-grid{grid-template-columns:1fr}.edition{min-height:400px}.edition h3{font-size:48px}
+ .news-layout{grid-template-columns:1fr;gap:34px}
+ .footer-top{align-items:flex-start;flex-direction:column}.footer-note{text-align:left}
+}
+@media(max-width:390px){.topline .wrap{flex-direction:column;gap:5px}.brand-tag{letter-spacing:.15em}nav{gap:11px}.brand-name{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="topline"><div class="wrap"><span>Независимый Linux-дистрибутив</span><span>Разработка продолжается · Eclipse Team</span></div></div>
+<header>
+ <div class="wrap nav">
+  <a class="brand" href="#top" aria-label="Eclipse Linux — главная">
+   <span class="mark" aria-hidden="true"></span>
+   <span><span class="brand-name">ECLIPSE<br>LINUX</span><span class="brand-tag" style="display:block">BEYOND THE FAMILIAR</span></span>
+  </a>
+  <nav aria-label="Основная навигация">
+   <a href="#about">О проекте</a><a href="#principles">Принципы</a><a href="#editions">Редакции</a><a href="#news">Новости</a>
+  </nav>
+  <a class="nav-cta" href="https://t.me/eclipse-linux" target="_blank" rel="noopener">Наш Telegram ↗</a>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero wrap" id="about">
+ <div class="eyebrow">Независимость начинается с основы</div>
+ <h1>Не<br>следовать.<br><em>Создавать.</em></h1>
+ <div class="hero-bottom">
+  <p class="lead">Eclipse Linux — независимый Linux-дистрибутив, который строится с нуля и развивается по собственным правилам. Мы выбираем осознанный темп, проверенные решения и стабильность без лишнего консерватизма.</p>
+  <div class="hero-note">Собственная система. Самостоятельные решения. Открытая разработка.</div>
+ </div>
+ <div class="actions"><a class="button" href="#editions">Наши редакции</a><a class="text-link" href="#principles">Принципы проекта <span>↗</span></a></div>
+ <div class="hero-rule"><span>Eclipse Linux</span><span>Beyond the familiar · 2026</span></div>
+</section>
+
+<section class="section wrap" id="principles">
+ <div class="section-head">
+  <div><div class="kicker">01 / Философия</div><h2>Смысл —<br>в основе.</h2></div>
+  <p class="section-intro">Eclipse Linux создаётся как самостоятельный проект. Для нас важны понятная архитектура, аккуратная работа над системой и уважение к пользователю — без попытки усложнить то, что может оставаться простым.</p>
+ </div>
+ <div class="principles">
+  <article class="principle"><div class="num">01</div><h3>Самостоятельность</h3><p>Развиваем собственное направление и принимаем технические решения осознанно.</p></article>
+  <article class="principle"><div class="num">02</div><h3>Надёжность</h3><p>Предпочитаем проверенные подходы и последовательную работу вместо спешки.</p></article>
+  <article class="principle"><div class="num">03</div><h3>Доступность</h3><p>Создаём редакции с разными задачами — от основной системы до старого оборудования.</p></article>
+ </div>
+</section>
+
+<section class="section editions" id="editions">
+ <div class="wrap">
+  <div class="section-head">
+   <div><div class="kicker">02 / Редакции</div><h2>Одна команда.<br><em style="color:var(--green)">Разные задачи.</em></h2></div>
+   <p class="section-intro">У Eclipse Linux два самостоятельных направления. Основная редакция развивается как система общего назначения, а Mini создаётся для компьютеров, которым нужна особенно лёгкая среда.</p>
+  </div>
+  <div class="edition-grid">
+   <article class="edition featured">
+    <div class="mini-mark" aria-hidden="true"></div>
+    <div class="edition-label">Основная редакция</div>
+    <h3>Eclipse Linux</h3>
+    <p>Самостоятельный дистрибутив, создаваемый с нуля на основе Linux From Scratch. Основное направление проекта — универсальная система для повседневного использования.</p>
+    <p class="availability"><strong>В разработке.</strong> Ожидаемый выход — через 1–2 месяца.</p>
+    <div class="specs"><span class="spec">Linux From Scratch</span><span class="spec">GNOME · 0.1</span><span class="spec">Общее назначение</span></div>
+    <div class="edition-foot"><span>Основное направление</span><a href="https://github.com/eclipselinux-dev/Eclipse-Linux" target="_blank" rel="noopener">Исходный код <b>↗</b></a></div>
+   </article>
+   <article class="edition">
+    <div class="mini-mark" aria-hidden="true"></div>
+    <div class="edition-label">Облегчённая редакция</div>
+    <h3>Eclipse Linux Mini</h3>
+    <p>Отдельная редакция для слабых и устаревших компьютеров и ноутбуков. В основе — Tiny Core Linux; направление развивается участником Eclipse Team.</p>
+    <p class="availability"><strong>Уже в разработке.</strong> Загрузка станет доступна в ближайшее время.</p>
+    <div class="specs"><span class="spec">Tiny Core Linux</span><span class="spec">BusyBox Init</span><span class="spec">Для слабых ПК</span></div>
+    <div class="edition-foot"><span>Автор разработки: участник Eclipse Team</span><a href="https://t.me/eclipse-linux" target="_blank" rel="noopener">Следить за Mini <b>↗</b></a></div>
+    <div class="mini-author">
+      <span>Разработчик Mini</span>
+      <a href="https://t.me/AlonsoFA14" target="_blank" rel="noopener">Telegram: @AlonsoFA14</a>
+      <span class="mini-contact">Discord: verstappen_real</span>
+      <a href="https://github.com/mell-real/" target="_blank" rel="noopener">GitHub: mell-real ↗</a>
+    </div>
+   </article>
+  </div>
+  <p class="note">Редакции имеют разную техническую основу и развиваются как отдельные направления внутри Eclipse Team. Состав и возможности могут меняться по мере разработки.</p>
+ </div>
+</section>
+
+<section class="section wrap" id="news">
+ <div class="news-layout">
+  <div>
+   <div class="kicker">03 / Новости проекта</div>
+   <div class="news-big">Разработка<br>продолжается.</div>
+   <p class="news-copy">Следить за ходом работы, новыми решениями и объявлениями можно в официальном Telegram-канале Eclipse Linux. Там публикуются актуальные новости проекта.</p>
+   <div class="actions"><a class="button" href="https://t.me/eclipse-linux" target="_blank" rel="noopener">Открыть Telegram ↗</a></div>
+  </div>
+  <div class="news-panel">
+   <div class="small">Официальный канал</div>
+   <h3>Eclipse Linux</h3>
+   <p>Обновления разработки, новости команды и информация о редакциях — в одном месте.</p>
+   <a href="https://t.me/eclipse-linux" target="_blank" rel="noopener">Перейти к публикациям ↗</a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="footer">
+ <div class="wrap">
+  <div class="footer-top">
+   <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span><span><span class="brand-name">ECLIPSE LINUX</span><span class="brand-tag" style="display:block">BEYOND THE FAMILIAR</span></span></a>
+   <p class="footer-note">Независимый проект, который развивается шаг за шагом.<br>Создаётся Eclipse Team.</p>
+  </div>
+  <div class="footer-bottom"><span>© Eclipse Linux 2026</span><span><a href="https://t.me/eclipse-linux" target="_blank" rel="noopener">Telegram</a> · <a href="https://github.com/eclipselinux-dev/Eclipse-Linux" target="_blank" rel="noopener">GitHub</a></span></div>
+ </div>
+</footer>
+</body>
+</html>
